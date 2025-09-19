@@ -1,0 +1,48 @@
+flowchart TD
+  %% 0) Start & prepare lists
+  A["Order created"] --> T["Start 11-minute timer"]
+  T --> W["When timer expires → Trigger process"]
+  W --> P1["Collect all items"]
+  P1 --> P2["Build hold_items = items with hold_tag"]
+  P2 --> P3["Build ready_items = all items minus hold_items"]
+  P3 --> P4{"Does ready_items contain ONLY allowed_boxset items?"}
+  P4 -- "Yes" --> P4Y["Move ALL allowed_boxset from ready_items → hold_items"]
+  P4 -- "No" --> P4N["Keep lists as-is"]
+  P4Y --> H1
+  P4N --> H1
+
+  %% 1) Process HOLD fulfillments (loop until hold_items is empty)
+  H1{"Is hold_items empty?"}
+  H1 -- "Yes" --> R1{"Is ready_items empty?"}
+  H1 -- "No" --> H2{"Does hold_items contain any items that are NEITHER split_tag NOR allowed_boxset (regular items)?"}
+
+  %% Hold branch: regular items present
+  H2 -- "Yes" --> H3["Move ALL regular items from hold_items → NEW fulfillment"]
+  H3 --> H3a["Attach ALL allowed_boxset currently in hold_items to this fulfillment"]
+  H3a --> H7["Set fulfillment ON HOLD; remove moved items from hold_items; loop"]
+  H7 --> H1
+
+  %% Hold branch: regular items NOT present (only split_tag and/or allowed_boxset)
+  H2 -- "No" --> H4{"Does hold_items contain any allowed_boxset?"}
+  H4 -- "Yes" --> H5["Move UP TO 3 split_tag items + ALL allowed_boxset → NEW fulfillment"]
+  H5 --> H7
+  H4 -- "No" --> H6["Move UP TO 3 split_tag items → NEW fulfillment"]
+  H6 --> H7
+
+  %% 2) Process READY fulfillments (loop until ready_items is empty)
+  R1 -- "Yes" --> Z["Done: emit all fulfillments (some ON HOLD, some READY)"]
+
+  %% Ready branch: regular items present
+  R1 -- "No" --> R2{"Does ready_items contain any items that are NEITHER split_tag NOR allowed_boxset (regular items)?"}
+  R2 -- "Yes" --> R3["Move ALL regular items from ready_items → NEW READY fulfillment"]
+  R3 --> R3a["Attach ALL allowed_boxset currently in ready_items to this fulfillment"]
+  R3a --> R8["Remove moved items from ready_items; loop"]
+
+  %% Ready branch: only split_tag and/or allowed_boxset remain
+  R2 -- "No" --> R4{"Does ready_items contain any allowed_boxset items?"}
+  R4 -- "Yes" --> R5["Move UP TO 3 split_tag items + ALL allowed_boxset → NEW READY fulfillment"]
+  R4 -- "No" --> R7["Move UP TO 3 split_tag items → NEW READY fulfillment"]
+
+  R8 --> R1
+  R5 --> R8
+  R7 --> R8

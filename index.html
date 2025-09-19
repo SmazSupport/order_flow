@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Fulfillment Flow Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        mermaid.initialize({ 
+            startOnLoad: false, 
+            theme: "dark",
+            themeVariables: {
+                primaryColor: '#4F46E5',
+                primaryTextColor: '#E5E7EB',
+                primaryBorderColor: '#6366F1',
+                lineColor: '#6B7280',
+                secondaryColor: '#1F2937',
+                tertiaryColor: '#374151'
+            }
+        });
+        window.mermaid = mermaid;
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Order Flow Simulator</h1>
+                <div class="header-actions">
+                    <a href="https://mermaid.live/edit#pako:eNqtVttu20YQ_ZXBAiksVHLEiyyJQVu4kQEGcSSDVWAoYRBsyJVIlOQSy2Vt1_BrPiCf2C_pLG-iKFlK0OpB0JIzZ2bPmbPaR-JxnxGLrCN-5wVUSFjO3ATgxQsY9uAPqZ78BKlgKRUMojCTmXp9-dElC-EzAZ5gVDLfJZ9gMPgVlviizNK0QRwmuWQgw5gJDFCJyyLqFqNuA5aUr4Ddp6FgGfzz9RssRbjZ4LNUcI9lWZV2W6TdaJj3mkcR8yTQKIJQsrgOudHKGB1jfs_DyIeAR_7nIgR-KUPhLpRB-VzSTZ2ol4lGk4hb8h-azKYQqP1kLdgawCgBzEeXzDjuo53v8UTSMIHF_HqloPgd8z9_4fcZkyXqby55KlBMRAGXrBjiVoArbOkd_4vB5fV1N3kteLxTSbG331uFOucN6BxB3zKWlmoCzQbhNnpVBNlauZo3q2omtB7clMKAvbiewTqP1mEUxSxBpLOI8xTyRIZRm_swAxan8qGnMGwNSXrTJrF8WbNga10WnCqjvdWDKc0Wbb0WolWl1oEmD5WaMqA4RTjV86s3S_vKgSyNQqkGA-YLp0v3mWCbPKKiTO6VxStWbCwDXwRNvMCCnTjlnAzJKfrUu1uzjba-u4mFvK3-lbrzq9s245VotlGBUUS7lJJ6waF58XIhMCnC7SdtYMmRCdToEDAtkcfK1GrktiE4z8UEvMK2Y7UD9eUf7v0VqMGoQcfdmTrC3nyxrBmEM55g71uNaOK_5KKzy16b6O1AmCcGYhekGaw9R9qjWrD3N7BcgNHqp0T9-RD1R7QbVQy36237vjhV7gjyRYNc8axvvetcXc5Wz5u3bbUd9zp77vzwUTGbMKs4TYqzche2mhMkpijaK9qrOnJUndPGcboGd_RjJ-3_6nCsvmdb55Rtu6eyUmiP8konx6gwf8C9bfzn7etU9nUmiOw849IWVMumB_X5Hv-p0wA1aPO2Vc08pdqxv0dnz4zOfzPjs4J0XeiMv9eFhyEL0En1X1YsRpUuxWLcLEifbEToE2tNo4z1CV6NkExck0cV6RIZsJi5xMKfPhV_usRNnjAppckHzmNiSZFjmuD5JmhA8tTH-9kspBtB4-YpzhJe3l5z9DuxdG04mRYwxHok98TSjNG5aZjDqamZ-kQbT8d98kCsgW6cjzFUm4wM05ga-uipT_4uKg_PpxPN0C7GkyF-dPPC7BPmh5KLd-X9srhmPv0LflxlPg" target="_blank" class="icon-btn" title="View in Mermaid Live">
+                        🧜‍♀️
+                    </a>
+                    <button id="viewFlowSource" class="icon-btn" title="View Flow Source">
+                        📔
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Item Builder Panel -->
+            <section class="panel item-builder">
+                <div class="panel-header">
+                    <h2>🛠️ Item Builder</h2>
+                    <button id="clearAll" class="btn btn-outline">Clear All</button>
+                </div>
+                
+                <div class="item-types">
+                    <div class="item-type" draggable="true" data-type="normal">
+                        <div class="item-icon">📦</div>
+                        <div class="item-info">
+                            <h3>Normal Item</h3>
+                            <p>Regular product</p>
+                        </div>
+                    </div>
+                    
+                    <div class="item-type" draggable="true" data-type="box_set">
+                        <div class="item-icon">📋</div>
+                        <div class="item-info">
+                            <h3>Box Set</h3>
+                            <p>Split tag item</p>
+                        </div>
+                    </div>
+                    
+                    <div class="item-type" draggable="true" data-type="allowed_boxset">
+                        <div class="item-icon">✅</div>
+                        <div class="item-info">
+                            <h3>Allowed Box Set</h3>
+                            <p>Special allowed item</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-content">
+                        <div class="drop-icon">⬇️</div>
+                        <p>Drag items here to build your test case</p>
+                        <small>💡 <strong>Tip:</strong> Click items to toggle Ready/Hold status</small>
+                    </div>
+                    <div class="dropped-items" id="droppedItems"></div>
+                </div>
+
+                <div class="test-case-actions">
+                    <button id="startSimulation" class="btn btn-primary" disabled>
+                        <span>▶️</span> Start Simulation
+                    </button>
+                    <button id="saveCase" class="btn btn-outline" disabled>
+                        <span>💾</span> Save Case
+                    </button>
+                    <button id="loadCase" class="btn btn-outline">
+                        <span>📁</span> Load Case
+                    </button>
+                </div>
+
+                <div class="saved-cases" id="savedCases"></div>
+            </section>
+
+            <!-- Flow Visualization Panel -->
+            <section class="panel flow-viz">
+                <div class="panel-header">
+                    <h2>🔄 Flow Visualization</h2>
+                    <div class="simulation-controls">
+                        <button id="prevStep" class="btn btn-sm" disabled>⏮️ Prev</button>
+                        <button id="nextStep" class="btn btn-sm" disabled>Next ⏭️</button>
+                        <button id="autoPlay" class="btn btn-sm" disabled>▶️ Auto</button>
+                        <button id="resetSim" class="btn btn-sm btn-outline" disabled>🔄 Reset</button>
+                    </div>
+                </div>
+                
+                <!-- Current Step Status Bar -->
+                <div class="current-step-bar" id="currentStepBar">
+                    <div class="step-status">
+                        <div class="step-indicator" id="stepIndicator">
+                            <span class="step-number">Step 0/0</span>
+                            <span class="step-progress-bar">
+                                <span class="step-progress-fill" id="stepProgressFill"></span>
+                            </span>
+                        </div>
+                        <div class="step-details" id="stepDetails">
+                            <div class="step-title">Start simulation to begin</div>
+                            <div class="step-verdict">Ready to go</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flow-diagram" id="flowDiagram">
+                    <div class="diagram-controls">
+                        <button class="zoom-btn" id="zoomOut">🔍➖</button>
+                        <button class="zoom-btn" id="zoomIn">🔍➕</button>
+                        <button class="zoom-btn" id="zoomReset">↻</button>
+                    </div>
+                    <div class="diagram-placeholder">
+                        <div class="placeholder-icon">🎯</div>
+                        <p>Start a simulation to see the flow diagram</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- State Monitor Panel -->
+            <section class="panel state-monitor">
+                <div class="panel-header">
+                    <h2>📊 Live State Monitor</h2>
+                </div>
+                
+                <div class="state-grid">
+                    <div class="state-section">
+                        <h3>Hold Items</h3>
+                        <div class="items-container" id="holdItems">
+                            <div class="empty-state">No items on hold</div>
+                        </div>
+                    </div>
+                    
+                    <div class="state-section">
+                        <h3>Ready Items</h3>
+                        <div class="items-container" id="readyItems">
+                            <div class="empty-state">No ready items</div>
+                        </div>
+                    </div>
+                    
+                    <div class="state-section fulfillments-section">
+                        <h3>Fulfillments</h3>
+                        <div class="fulfillments-container" id="fulfillments">
+                            <div class="empty-state">No fulfillments created</div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Flow Source Modal -->
+    <div id="flowModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Flow Source Code</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Copy this Mermaid flow definition to create your own flows:</p>
+                <textarea id="flowSource" readonly></textarea>
+                <button id="copyFlow" class="btn btn-primary">📋 Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="flow-engine.js"></script>
+    <script src="ui-controller.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

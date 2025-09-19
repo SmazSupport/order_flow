@@ -1,0 +1,36 @@
+{
+  "name": "order-fulfillment-flow-simulator",
+  "version": "1.0.0",
+  "description": "Interactive drag-and-drop simulator for order fulfillment flow logic with real-time visualization",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python -m http.server 8000",
+    "build": "echo 'No build step required - static files only'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "fulfillment",
+    "order-processing",
+    "flow-visualization",
+    "drag-and-drop",
+    "simulator",
+    "mermaid",
+    "javascript"
+  ],
+  "author": "Mark",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/order-fulfillment-flow-simulator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/order-fulfillment-flow-simulator/issues"
+  },
+  "homepage": "https://yourusername.github.io/order-fulfillment-flow-simulator/",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
